@@ -1,0 +1,24 @@
+name: "Setup Ansible"
+description: "Setup Ansible for use in workflows"
+inputs:
+  version:
+    description: "Ansible version to install"
+    required: false
+    default: "latest"
+
+runs:
+  using: "composite"
+  steps:
+    - name: "Setup Python"
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.13"
+
+    - name: "Install Ansible"
+      shell: bash
+      run: |
+        if [ "${{ inputs.version }}" = "latest" ]; then
+          pip install ansible
+        else
+          pip install ansible==${{ inputs.version }}
+        fi
